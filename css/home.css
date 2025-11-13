@@ -1533,200 +1533,145 @@ main {
 /* === 1. WEBSITE DESIGN PROCESS (Corrected) === */
 /* ============================================= */
 .design-process-section {
-  padding-top: 6rem;
-  padding-bottom: 2rem;
+  padding: 3rem 3rem 4rem 3rem; /* Padding adjusted for grid layout */
   background-color: var(--bg-color);
   border-top: 1px solid var(--border-light);
   overflow: hidden;
 }
 .design-process-header {
   text-align: center;
-  padding: 0 3rem;
   max-width: 750px;
-  margin: 0 auto 3rem auto;
+  margin: 0 auto 4rem auto; /* More margin for separation */
   position: relative;
-}
-.design-process-header h2 {
-  font-size: 3rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  line-height: 1.2;
-}
-.design-process-header p {
-  font-size: 1.1rem;
-  color: var(--text-muted);
-  line-height: 1.6;
 }
 
-/* --- The Animating Line --- */
-.process-line-wrapper {
-  position: relative;
-  width: 100%;
-  height: 3px;
-  margin-top: 3rem;
-}
-.process-line-base {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: var(--border-light);
-}
-.process-line-progress {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #007bff;
-  transform: scaleX(0);
-  transform-origin: left center;
-  z-index: 3;
-}
+/* --- Line and Indicators (Removed as they are scroll-based) --- */
+/* You should remove the entire .process-line-wrapper HTML block */
+.process-line-wrapper,
+.process-line-base,
+.process-line-progress,
 .process-step-indicator {
-  position: absolute;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 14px;
-  height: 14px;
-  background-color: var(--bg-color);
-  border: 3px solid var(--border-light);
-  border-radius: 50%;
-  z-index: 4;
-  transition: border-color 0.3s ease;
-}
-.process-step-indicator.active {
-  border-color: #007bff;
+  display: none !important; /* Hiding the scroll-based elements */
 }
 
-/* --- Horizontal Scroller --- */
+
+/* --- Grid Container --- */
 .process-scroller-container {
+  /* No more horizontal scrolling needed */
   width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 2.5rem 0 4rem 0;
-  -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
-
-  &::-webkit-scrollbar { display: none; }
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+  padding: 0;
+  overflow: hidden; 
 }
 
-/* Scroll Track */
+/* Scroll Track (Now a Grid) */
 .process-scroll-track {
-  display: flex;
-  flex-wrap: nowrap;
-  width: max-content;
-  padding: 0 3rem;
-  gap: 2rem;
+  display: grid;
+  /* DESKTOP GRID: 3 columns with gap */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem 2rem; 
+  width: 100%; /* Full width */
+  padding: 0;
 }
 
 /* Each Process Step Item */
 .process-step-item {
-  flex: 0 0 380px;
-  width: 380px;
-  padding-top: 0;
+  /* --- BASE CARD STYLING --- */
+  background-color: var(--card-bg, #1a1a24); /* Ensure a distinct background */
+  border: 1px solid var(--border-light);
+  padding: 2rem;
+  border-radius: 12px;
+  
+  /* --- UNIQUE HOVER SETUP --- */
   position: relative;
-  padding-bottom: 4rem;
+  overflow: hidden;
+  transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
 }
 
 /* ============================================= */
-/* === 2. THE FINAL ALIGNMENT FIX (IMPORTANT) === */
+/* === 2. UNIQUE HOVER ANIMATION: Depth Shift & Spotlight === */
 /* ============================================= */
 
-/* 1. This hides the '01', '02' numbers */
-.process-step-number {
-  display: none !important; 
+.process-step-item:hover {
+  /* 1. Depth Shift: Move up and add shadow */
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
 }
 
-/* 2. This is the NEW FIX for icon alignment */
-.process-step-icon {
-  /* This sets a fixed height container for all icons */
-  height: 120px; 
-  display: flex;
-  
-  /* This aligns all icons to the BOTTOM of the container,
-     so all titles below them will be perfectly aligned. */
-  align-items: flex-end; 
-  
-  /* This centers the icon horizontally */
-  justify-content: flex-start; /* Aligns to left by default */
-  padding-left: 0; /* Was 'padding-left: 0' before, let's keep it */
-  margin-bottom: 1.5rem;
-}
-.process-step-icon img {
-  /* This makes the image fit inside the container
-     without stretching */
-  width: auto;
-  max-width: 100px; /* Was 100px before */
-  max-height: 100%; /* Fits inside the 120px container */
-}
-
-/* 3. This aligns all titles */
 .process-step-item h4 {
   font-size: 1.5rem;
   color: var(--text-color);
   margin-bottom: 1rem;
   cursor: pointer;
-  transition: color 0.3s ease;
-  
-  /* This ensures 1-line and 2-line titles are aligned */
   min-height: 4rem; 
-}
-.process-step-item h4:hover {
-  color: var(--accent-color);
+  z-index: 2; /* Ensure title stays above the shine */
+  position: relative;
+  transition: color 0.4s ease-in-out;
 }
 
-/* 4. This aligns all paragraphs */
+.process-step-item:hover h4 {
+  /* 2. Title Spotlight: Change title color on hover */
+  color: var(--accent-color, #007bff); 
+}
+
+
+/* 3. Shine Effect (Optional, but adds uniqueness) */
+.process-step-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 0, rgba(0, 123, 255, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+    pointer-events: none; /* Ignore pointer events */
+}
+.process-step-item:hover::before {
+    opacity: 1; /* Fade in the subtle radial shine on hover */
+}
+
+
+/* ============================================= */
+/* === 3. ICON and TEXT STYLING === */
+/* ============================================= */
+
+.process-step-icon {
+  height: 100px; /* Reduced height as it's not needed for alignment now */
+  display: flex;
+  align-items: flex-end; 
+  justify-content: flex-start;
+  margin-bottom: 1rem;
+}
+.process-step-icon img {
+  width: auto;
+  max-width: 80px; /* Smaller icon size for cleaner grid */
+  max-height: 80px; 
+}
+
 .process-step-item p {
   font-size: 1rem;
   color: var(--text-muted);
   line-height: 1.6;
   margin-bottom: 1rem;
-
-  /* This ensures all paragraphs are aligned */
-  min-height: 6.5rem;
+  min-height: 6.5rem; /* For visual alignment */
 }
+/* ... (The rest of the list styling remains the same) ... */
 
-/* 5. This styles the bullet points */
-.process-step-list {
-  list-style: none;
-  padding-left: 0;
-}
-.process-step-list li {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  margin-bottom: 0.75rem;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-}
-.process-step-list li::before {
-  content: "►";
-  color: var(--accent-color);
-  font-size: 0.7rem;
-  margin-top: 5px;
-  flex-shrink: 0;
-}
+/* ============================================= */
+/* === 4. MOBILE RESPONSIVE DESIGN === */
+/* ============================================= */
 
-
-/* Faded background number */
-.process-step-number {
-  position: absolute;
-  bottom: -1rem;
-  left: 0;
-  font-size: 10rem;
-  font-weight: 700;
-  font-family: "Space Grotesk", sans-serif;
-  color: rgba(55, 65, 81, 0.3); /* Faded dark gray */
-  z-index: -1;
-  line-height: 1;
+@media (max-width: 1024px) {
+    /* TABLET: 2 Columns */
+    .process-scroll-track {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
 }
 
 /* ============================================= */
-/* === 3. MOBILE RESPONSIVE (Notun) === */
+/* === MOBILE & TABLET RESPONSIVE FIXES === */
 /* ============================================= */
 @media (max-width: 768px) {
   .design-process-header {
@@ -1735,39 +1680,47 @@ main {
   .design-process-header h2 {
     font-size: 2.2rem;
   }
-
+  
+  /* 1. Scroller Container Padding Adjustment */
   .process-scroller-container {
-    padding: 1.5rem 0 3rem 0;
+    /* Padding to fit mobile screen */
+    padding: 1.5rem 0 3rem 0; 
   }
+
+  /* 2. Scroll Track Padding Adjustment */
   .process-scroll-track {
-    padding: 0 1.5rem; /* Mobile e padding kom */
+    /* Padding for the content inside the scroller */
+    padding: 0 1.5rem; 
   }
+
+  /* 3. Card Width Adjustment for Mobile */
   .process-step-item {
-    flex: 0 0 320px; /* Mobile e item ektu choto */
+    /* Smaller width for better mobile fit, but still wide enough to require scrolling */
+    flex: 0 0 320px; 
     width: 320px;
   }
 }
 
-/* ============================================= */
-/* === 4. FINAL FIXES (Your new requests) === */
-/* ============================================= */
-
-/* 1. This removes the faded '01', '02' numbers */
-.process-step-number {
-  display: none !important; 
+@media (max-width: 650px) {
+    /* MOBILE: 1 Column (Stacked View) */
+    .design-process-section {
+        padding: 4rem 1.5rem 3rem 1.5rem;
+    }
+    .process-scroll-track {
+        grid-template-columns: 1fr; /* Single column */
+        gap: 1.5rem;
+    }
+    .process-step-item {
+        padding: 1.5rem;
+    }
+    .process-step-item p {
+        /* Mobile-এ min-height সরিয়ে দিলে কনটেন্ট ছোট হলে কার্ড ছোট হবে */
+        min-height: auto; 
+    }
 }
 
-/* 2. This fixes the "up and down" alignment issue */
 
-/* Forces title area to be tall enough for 2 lines */
-.process-step-item h4 {
-  min-height: 4rem; 
-}
 
-/* Forces paragraph area to be tall enough for 4 lines */
-.process-step-item p {
-  min-height: 6.5rem; 
-}
 /* ============================================= */
 /* === 2. WEB PRICING SECTION (Notun) === */
 /* ============================================= */

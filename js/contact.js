@@ -2,19 +2,16 @@
 // ===         FULL CONTACT.JS CODE (FINAL)
 // ==========================================================
 
-// 1. Run the canvas particle animation
-document.addEventListener("DOMContentLoaded", initializeContactCanvasAnimation);
-
-// 2. Run the "Framer Motion" style scroll-in animation
-document.addEventListener("DOMContentLoaded", initializeContactScrollAnimation);
-
-// 3. Add ADVANCED logic (with validation) to the contact form
-document.addEventListener("DOMContentLoaded", initializeContactForm);
+ 
+document.addEventListener("DOMContentLoaded", () => {
+  initializeContactCanvasAnimation();
+  initializeContactScrollAnimation();
+  initializeContactForm();
+});
 
 /*
  * ==================================
  * 1. CONTACT CANVAS "STRING" ANIMATION
- * (Apnar code)
  * ==================================
  */
 function initializeContactCanvasAnimation() {
@@ -27,13 +24,11 @@ function initializeContactCanvasAnimation() {
   const ctx = canvas.getContext("2d");
   let particles = [];
 
-  // --- Configuration ---
   const particleCount = 60;
   const maxDistance = 120;
   const particleSpeed = 0.3;
-  const particleColor = "rgba(255, 255, 255, 0.5)"; // Dot color
-  const lineColor = "rgba(255, 255, 255, 0.08)"; // Line color
-  // ---------------------
+  const particleColor = "rgba(255, 255, 255, 0.5)"; 
+  const lineColor = "rgba(255, 255, 255, 0.08)";
 
   function setCanvasSize() {
     canvas.width = canvas.parentElement.offsetWidth;
@@ -106,7 +101,6 @@ function initializeContactCanvasAnimation() {
 /*
  * ==================================
  * 2. CONTACT SECTION "FADE IN" ANIMATION
- * (Apnar code)
  * ==================================
  */
 function initializeContactScrollAnimation() {
@@ -120,184 +114,141 @@ function initializeContactScrollAnimation() {
 
   if (!gridLeft || !gridRight) return;
 
-  // Get the children to animate
   const children = [gridLeft, gridRight];
 
-  // Set initial state: hidden
   gsap.set(children, { opacity: 0, y: 30 });
 
-  // Create the scroll trigger
   gsap.to(children, {
     opacity: 1,
     y: 0,
-    stagger: 0.2, // Animate left, then right
+    stagger: 0.2, 
     duration: 0.8,
     ease: "power3.out",
     scrollTrigger: {
       trigger: ".contact-section",
-      start: "top 60%", // Start a bit later
-      toggleActions: "play none none none", // Play once
+      start: "top 60%", 
+      toggleActions: "play none none none", 
     },
   });
 }
 
 /*
- * ==================================
- * 3. ADVANCED CONTACT FORM LOGIC (Validation o Modal shoho)
- * (Updated with Name Validation)
- * ==================================
+ * =========================================================
+ * 3. ADVANCED CONTACT FORM LOGIC 
+ * =========================================================
  */
 function initializeContactForm() {
-  // === 1. Shob proyojoniyo element select kora ===
-  const form = document.getElementById("contact-form");
-  if (!form) return; // Form na thakle kichu korbe na
+    const form = document.getElementById("contact-form");
+    if (!form) return; 
 
-  const successModal = document.getElementById("success-modal");
-  const errorModal = document.getElementById("error-modal");
-  const modalCloseButtons = document.querySelectorAll(".modal-close");
-  
-  // Form Inputs
-  const nameInput = document.getElementById("name");
-  const emailInput = document.getElementById("email");
-  const budgetInput = document.getElementById("budget");
-  const timelineInput = document.getElementById("timeline");
-  const messageInput = document.getElementById("message");
+    const successModal = document.getElementById("success-modal");
+    const errorModal = document.getElementById("error-modal");
+    const submitButton = form.querySelector('button[type="submit"]');
 
-  // Shobgulo required field-er ekti list
-  const requiredFields = [nameInput, emailInput, budgetInput, timelineInput, messageInput];
+    const errorTextElement = errorModal ? errorModal.querySelector('p') : null;
+    const requiredFields = document.querySelectorAll('#contact-form [required]');
 
-  // === 2. Modal Kholar ebong Bondho Korar Function ===
-  function openModal(modal) {
-    if (modal) {
-      modal.classList.add("is-visible");
-    }
-  }
-
-  function closeModal(modal) {
-    if (modal) {
-      modal.classList.remove("is-visible");
-    }
-  }
-
-  // Shob close button-e click event add kora
-  modalCloseButtons.forEach(button => {
-    button.addEventListener("click", function() {
-      const modalId = this.getAttribute("data-target");
-      closeModal(document.querySelector(modalId));
-    });
-  });
-
-  // Modal-er bahire (overlay) click korle bondho howar logic
-  document.querySelectorAll(".modal-overlay").forEach(overlay => {
-    overlay.addEventListener("click", function(event) {
-      if (event.target === this) {
-        closeModal(this);
-      }
-    });
-  });
-
-  // === 3. Helper Functions (Validation-er jonno) ===
-  
-  // Email format check korar helper function
-  function isValidEmail(email) {
-    const regex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
-    return regex.test(email);
-  }
-  
-  // Name format check korar helper function (Shudhu letter o space allowed)
-  function isValidName(name) {
-    const regex = /^[a-zA-Z\s]+$/;
-    return regex.test(name);
-  }
-
-  // === 4. Form Validation Function ===
-  function validateForm() {
-    let isValid = true; // Prothome dhore newa hocche form-ti valid
-    
-    // Ag'er shob error remove kora
-    requiredFields.forEach(input => {
-      if (input) {
-        input.closest('.form-group').classList.remove('is-invalid');
-      }
-    });
-
-    // --- Name Check (UPDATED) ---
-    if (nameInput) {
-      const nameValue = nameInput.value.trim();
-      if (nameValue === "") {
-        // 1. Check korche khali kina
-        isValid = false;
-        nameInput.closest('.form-group').classList.add('is-invalid');
-      } else if (!isValidName(nameValue)) {
-        // 2. Check korche shudhu letter ache kina (e.g., "+++" ba "123" dhorbe)
-        isValid = false;
-        nameInput.closest('.form-group').classList.add('is-invalid');
-      }
+    // --- Modal Helper Functions ---
+    function openModal(modal) { 
+        if (modal) {
+            modal.classList.add("is-visible"); 
+        }
     }
     
-    // --- Email Check ---
-    if (emailInput) {
-      if (emailInput.value.trim() === "") {
-        isValid = false;
-        emailInput.closest('.form-group').classList.add('is-invalid');
-      } else if (!isValidEmail(emailInput.value)) { // Email format check
-        isValid = false;
-        emailInput.closest('.form-group').classList.add('is-invalid');
-      }
+    function displayError(message) {
+        if (errorTextElement) {
+            errorTextElement.textContent = message.substring(0, 300) || "An unexpected error occurred."; 
+        }
+        openModal(errorModal);
     }
-
-    // --- Budget Check ---
-    if (budgetInput && budgetInput.value === "") {
-      isValid = false;
-      budgetInput.closest('.form-group').classList.add('is-invalid');
-    }
-
-    // --- Timeline Check ---
-    if (timelineInput && timelineInput.value === "") {
-      isValid = false;
-      timelineInput.closest('.form-group').classList.add('is-invalid');
-    }
-
-    // --- Message Check ---
-    if (messageInput && messageInput.value.trim() === "") {
-      isValid = false;
-      messageInput.closest('.form-group').classList.add('is-invalid');
-    }
-
-    return isValid;
-  }
-
-  // === 5. Form Submit Event Listener ===
-  form.addEventListener("submit", function(event) {
-    event.preventDefault(); // Browser-er default submission bondho kora
     
-    const isFormValid = validateForm();
-    
-    if (isFormValid) {
-      // --- JODI VALID HOY: Success Modal Dekhano ---
-      console.log("Form valid. Submit kora hocche...");
-      
-      const submitButton = form.querySelector('button[type="submit"]');
-      submitButton.textContent = "Submitting...";
-      submitButton.disabled = true;
-
-      // 1 second por success modal dekhano (simulation)
-      setTimeout(() => {
-        openModal(successModal);
-        form.reset(); // Form clear kora
-        requiredFields.forEach(input => {
-          if (input) {
-            input.closest('.form-group').classList.remove('is-invalid');
-          }
+    // Add event listeners to close buttons on the modals
+    document.querySelectorAll('.modal-close, .modal-button').forEach(el => {
+        el.addEventListener('click', () => {
+            const targetId = el.getAttribute('data-target') || el.closest('.modal-overlay').id;
+            const modal = document.getElementById(targetId);
+            if(modal) {
+                modal.classList.remove("is-visible");
+            }
         });
-        submitButton.textContent = "Submit";
-        submitButton.disabled = false;
-      }, 1000);
-      
-    } else {
-      // --- JODI INVALID HOY: Error Modal Dekhano ---
-      console.log("Form invalid.");
-      openModal(errorModal);
+    });
+
+
+    // --- Validation ---
+    function validateForm() {
+        let isValid = true;
+        document.querySelectorAll('.form-group').forEach(el => el.classList.remove('is-invalid'));
+
+        requiredFields.forEach(input => {
+            let isFieldValid = true;
+            const value = input.value.trim();
+
+            if (value === "") {
+                isFieldValid = false;
+            } 
+            else if (input.id === 'email' && !/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/.test(value)) {
+                 isFieldValid = false;
+            }
+            if (input.tagName === 'SELECT' && value === "") {
+                 isFieldValid = false;
+            }
+
+            if (!isFieldValid) {
+                isValid = false;
+                input.closest('.form-group').classList.add('is-invalid');
+            }
+        });
+
+        if (!isValid) {
+            displayError("Please check the form and fill out all required fields marked in red.");
+        }
+
+        return isValid;
     }
-  });
+
+    // === 4. Form Submit Handler (The Core Fetch Logic) ===
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault(); 
+        
+        if (!validateForm()) {
+            return;
+        }
+        
+        const originalButtonText = submitButton.textContent;
+        submitButton.textContent = "Submitting...";
+        submitButton.disabled = true;
+
+        const formData = new FormData(form);
+
+        try {
+            const response = await fetch('contact.php', {
+                method: 'POST',
+                body: formData 
+            });
+            
+            const resultText = await response.text();
+            
+            if (!response.ok || resultText.includes("Error:")) {
+                const errorMessage = resultText.includes("Error:") 
+                    ? resultText.replace("Error: ", "") 
+                    : "An unexpected server error occurred. Check PHP configuration.";
+                displayError(errorMessage);
+                
+            } else if (resultText.includes("Success:")) {
+                openModal(successModal);
+                form.reset(); 
+                document.querySelectorAll('.form-group').forEach(el => el.classList.remove('is-invalid'));
+                
+            } else {
+                displayError("Submission failed: Received blank or unexpected response from server.");
+            }
+
+        } catch (error) {
+            console.error("Network or Fetch Error:", error);
+            displayError("Network connection error. Check XAMPP/server status.");
+        } finally {
+            submitButton.textContent = originalButtonText;
+            submitButton.disabled = false;
+        }
+    });
 }
